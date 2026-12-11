@@ -232,3 +232,16 @@ final_model.fit(F, y)
 # save it to a file
 joblib.dump(final_model, "final_model.joblib")
 print("Model saved!")
+
+
+#%%
+# Save the R² scores of all models to a .txt file
+scores = results[["model", "train_R2", "test_R2"]]
+
+with open("r2_scores.txt", "w") as f:
+    f.write("IronKaggle - Group 01 - R2 scores (test set = 20%)\n")
+    f.write("--------------------------------------------------\n")
+    f.write(scores.to_string(index=False))
+
+print(scores)
+print("Saved: r2_scores.txt")

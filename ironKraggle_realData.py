@@ -31,3 +31,17 @@ data_real.to_csv("REAL_DATA_predictions.csv", index=False)
 
 print("Saved:", data_real.shape[0], "rows")
 print(data_real.columns.tolist())
+# %%
+
+
+#%%
+# Save the R² scores of all models to a .txt file
+scores = results[["model", "train_R2", "test_R2"]]
+
+with open("r2_scores.txt", "w") as f:
+    f.write("IronKaggle - Group 01 - R2 scores (test set = 20%)\n")
+    f.write("--------------------------------------------------\n")
+    f.write(scores.to_string(index=False))
+
+print(scores)
+print("Saved: r2_scores.txt")

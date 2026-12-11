@@ -1,0 +1,9 @@
+IronKaggle - Group 01 - R2 scores (test set = 20%)
+--------------------------------------------------
+                 model  train_R2  test_R2
+         Random Forest     0.892    0.872
+Hist Gradient Boosting     0.841    0.838
+         Decision Tree     0.829    0.817
+                 Lasso     0.729    0.730
+                 Ridge     0.729    0.730
+     Linear Regression     0.729    0.730
