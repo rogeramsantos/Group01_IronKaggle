@@ -6,42 +6,29 @@ import joblib
 final_model = joblib.load("final_model.joblib")
 
 #%%
-# 2. Load the real data and drop the closed stores (like in training)
+# 2. Load the real data - keep ALL rows (also the closed stores)
 data_real = pd.read_csv("REAL_DATA.csv")
-data_real = data_real[data_real["open"] == 1]
-data_real = data_real.reset_index(drop=True)
 
-print("Rows left:", data_real.shape[0])      # 59105
+print("All rows:   ", data_real.shape[0])                    # 71205
+print("Open rows:  ", (data_real["open"] == 1).sum())        # 59105
+print("Closed rows:", (data_real["open"] == 0).sum())        # 12100
 print("---------------------")
 
 #%%
-# 3. Exactly the same columns the model was trained on
-X_real = data_real[final_model.feature_names_in_]
+# 3. Start everyone at 0 (closed stores sell nothing)
+data_real["sales_predicted"] = 0
 
-#%%
-# 4. Predict (no zero rule needed: only open stores are left)
-data_real["sales_predicted"] = final_model.predict(X_real)
-data_real["sales_predicted"] = data_real["sales_predicted"].round().astype(int)
+# 4. Predict only for the OPEN stores (like in training)
+open_rows = data_real["open"] == 1
+X_real = data_real.loc[open_rows, final_model.feature_names_in_]
+
+data_real.loc[open_rows, "sales_predicted"] = final_model.predict(X_real).round().astype(int)
 
 data_real.head()
 
 #%%
-# 5. Save ALL the original columns + the prediction
+# 5. Save ALL rows + ALL original columns + the prediction
 data_real.to_csv("REAL_DATA_predictions.csv", index=False)
 
-print("Saved:", data_real.shape[0], "rows")
+print("Saved:", data_real.shape[0], "rows")                  # 71205
 print(data_real.columns.tolist())
-# %%
-
-
-#%%
-# Save the R² scores of all models to a .txt file
-scores = results[["model", "train_R2", "test_R2"]]
-
-with open("r2_scores.txt", "w") as f:
-    f.write("IronKaggle - Group 01 - R2 scores (test set = 20%)\n")
-    f.write("--------------------------------------------------\n")
-    f.write(scores.to_string(index=False))
-
-print(scores)
-print("Saved: r2_scores.txt")
