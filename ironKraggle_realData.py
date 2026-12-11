@@ -23,9 +23,11 @@ X_real = data_real[final_model.feature_names_in_]
 data_real["sales_predicted"] = final_model.predict(X_real)
 data_real["sales_predicted"] = data_real["sales_predicted"].round().astype(int)
 
-data_real[["index", "store_ID", "open", "sales_predicted"]].head()
+data_real.head()
 
 #%%
-# 5. Save index + prediction
-data_real[["index", "sales_predicted"]].to_csv("REAL_DATA_predictions.csv", index=False)
-print("Saved:", data_real.shape[0], "predictions")
+# 5. Save ALL the original columns + the prediction
+data_real.to_csv("REAL_DATA_predictions.csv", index=False)
+
+print("Saved:", data_real.shape[0], "rows")
+print(data_real.columns.tolist())
